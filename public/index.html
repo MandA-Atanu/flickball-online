@@ -8,7 +8,7 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;background:var(--night);color:var(--ink);font-family:Nunito,system-ui,sans-serif;overflow:hidden}
 body{display:flex;align-items:center;justify-content:center}
-.stage{position:relative;width:min(100vw,calc(100vh*1280/720));aspect-ratio:1280/720}
+.stage{position:relative;width:min(100vw,calc(100dvh * var(--ar,1280/720)));max-width:100vw;max-height:100dvh;aspect-ratio:var(--ar,1280/720)}
 canvas{width:100%;height:100%;display:block;border-radius:10px}
 .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,7,30,.72);backdrop-filter:blur(6px);border-radius:10px}
 .ov.hide{display:none}
@@ -239,7 +239,7 @@ html{scroll-behavior:smooth}
 </div>
 <script>
 let W=1280,GW=110,BAR=190;const H=720,OY=180,WH=540,G=470,BT=12;
-const cv=document.getElementById('c'),x=cv.getContext('2d');
+const cv=document.getElementById('c'),x=cv.getContext('2d',{alpha:false,desynchronized:true})||cv.getContext('2d');
 const $=id=>document.getElementById(id);
 let max=5,mode=2,diff=2,botCd=0,botNoise=0,botTx=900,portal=null,state='menu',paused=false,goalT=0,scorer=0,winner=-1,fl=0,flCd=0,shake=0,tick=0,mute=false;
 const keys={};
@@ -309,7 +309,7 @@ addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 function jump(p){if(p.infT>0)p.jl=Math.max(p.jl,2);if(p.jl<=0||p.frz>0)return;p.vy=[-13.5,-12.5,-12][3-p.jl]*(p.sprT>0?(p.sprM||1.35):1)*(p.weakT>0?.55:1)*(p.ch===50?1.06:1)*(p.ch>=52&&p.ch<76?1.04:1)*(p.cel?(dom?1.5:1.2):(dom&&!P.some(q=>q.nul)?.75:1));p.jl--;sfx('jump');burst(p.x,p.y+p.r,8,0,3,.2,'#fff',2);}
 
 /* ---------- particles ---------- */
-function burst(px,py,n,hue,spd,g,col,size){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=Math.random()*spd+spd*.3;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s-spd*.2,life:1,dec:.02+Math.random()*.02,g:g||0,h:col?null:(hue+Math.random()*80)%360,c:col,s:size||3})}}
+function burst(px,py,n,hue,spd,g,col,size){if(parts.length>80)parts.splice(0,parts.length-80);for(let i=0;i<n;i++){const a=Math.random()*6.283,s=Math.random()*spd+spd*.3;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s-spd*.2,life:1,dec:.02+Math.random()*.02,g:g||0,h:col?null:(hue+Math.random()*80)%360,c:col,s:size||3})}}
 function rainbowBurst(px,py){for(let i=0;i<60;i++){const a=i/60*6.283,s=7+Math.random()*4;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,dec:.025,g:.05,h:i/60*360,s:4})}}
 
 const CH=[{name:'Amber',c:'#ffb627',n:'INFERNO SHOT',h:20,d:'Your next touch blasts the ball at the goal in a trail of fire.'},{name:'Cyan',c:'#3de2ff',n:'SKYHOOK',h:190,d:'Grabs the ball and carries it above you for 3s. Press again to fire a direct shot at the goal.'},{name:'Green',c:'#52ff7a',n:'PORTAL JUMP',h:130,d:'Opens a portal by the rival goal, on the ground or in the air, and warps you and the ball there.'},{name:'Violet',c:'#b07bff',n:'GRAVITY WELL',h:270,d:'Pulls the ball in front of you for 2.5s so you can run it through.'},{name:'Rose',c:'#ff5d8f',n:'TITAN MODE',h:340,d:'Grow huge for 5s with much stronger kicks.'},
@@ -370,7 +370,7 @@ function eliteFx(p,k,j){const e=EL[j],hb=Math.min(1,k*2.2),t=tick,R=p.r;x.save()
  case 18:{x.beginPath();x.moveTo(p.x,p.y-R*3.2*hb);x.quadraticCurveTo(p.x+R*.9,p.y,p.x,p.y+R*1.5*hb);x.quadraticCurveTo(p.x-R*.9,p.y,p.x,p.y-R*3.2*hb);x.fill();break}
  default:{for(let n=0;n<5;n++){x.strokeRect(p.x-R*2.2*hb+n*R*.9,p.y-R*2.6,R*.85,R*.5);x.strokeRect(p.x-R*1.75*hb+n*R*.9,p.y-R*2,R*.85,R*.5)}x.beginPath();x.arc(p.x,p.y,R*2*hb,Math.PI,0);x.stroke()}}
  x.restore()}
-function setMap(i){mapI=i;M=MP[i];W=M.w;GW=M.gw;BAR=M.bar;cv.width=W;const st=document.querySelector('.stage');st.style.width='min(100vw,calc(100dvh*'+W+'/'+H+'))';st.style.aspectRatio=W+'/'+H;stars.length=0;crowd.length=0;for(let k=0;k<90;k++)stars.push({x:Math.random()*W,y:Math.random()*(OY+300),s:Math.random()*1.6+.4,p:Math.random()*6});for(let k=0;k<Math.round(W/3);k++)crowd.push({x:Math.random()*W,y:300+Math.random()*(G-310),h:Math.random()*360})}
+function setMap(i){mapI=i;M=MP[i];W=M.w;GW=M.gw;BAR=M.bar;cv.width=W;const st=document.querySelector('.stage');document.documentElement.style.setProperty('--ar',W+'/'+H);st.style.width='min(100vw,calc(100dvh*'+W+'/'+H+'))';st.style.aspectRatio=W+'/'+H;stars.length=0;crowd.length=0;for(let k=0;k<90;k++)stars.push({x:Math.random()*W,y:Math.random()*(OY+300),s:Math.random()*1.6+.4,p:Math.random()*6});for(let k=0;k<Math.round(W/3);k++)crowd.push({x:Math.random()*W,y:300+Math.random()*(G-310),h:Math.random()*360})}
 function blk(x0,y0,x1,y1){const cx=Math.max(x0,Math.min(B.x,x1)),cy=Math.max(y0,Math.min(B.y,y1));let dx=B.x-cx,dy=B.y-cy,d=Math.hypot(dx,dy);if(d<B.r){if(!d){dx=B.x<(x0+x1)/2?-1:1;dy=0;d=1}const nx=dx/d,ny=dy/d;B.x=cx+nx*B.r;B.y=cy+ny*B.r;const vn=B.vx*nx+B.vy*ny;if(vn<0){B.vx-=1.8*vn*nx;B.vy-=1.8*vn*ny;if(vn<-4)sfx('bar')}}}
 function cutStep(){const p=cut.p,t=cut.t,dir=p===P[0]?1:-1,e=u=>u*u*u*(u*(u*6-15)+10);tick++;if(cut.v===51)p.col='#050008';if(cut.v===52)p.col='#2a0010';if(t===45)vo(CAP[cut.v][0],cut.v===51||cut.v===7?'deep':'cast',true);if(t===108)vo(CAP[cut.v][1],cut.v===51?'deep':'cast',true);if(mode===1&&p===P[0]&&(cut.v<6||(cut.v>=21&&cut.v<=40))&&t===40&&Math.random()<[.1,.3,.5,.8,1][diff])cut.def=1;
  cut.ang=t<20?0:Math.PI*2*SPN[cut.v]*e(Math.min(1,(t-20)/85));p.vx=p.vy=0;p.dash=0;if(t===1){comm={t:200,txt:'A MASTER ORB! HOLD ON TO YOUR HATS!'};vo('A master orb!','ann',true)}if(t===1)P.forEach(q=>q.carry=0);
@@ -1678,7 +1678,7 @@ if(lt>=0&&state==='play'&&P[lt]){x.save();x.globalAlpha=.55;x.strokeStyle=P[lt].
 #menu:not(.hide),#sel:not(.hide),#over:not(.hide),#title:not(.hide){animation:fbIn .3s ease}
 @keyframes fbIn{from{opacity:0}to{opacity:1}}
 .tc{zoom:var(--tcs,1)}
-body.fbFill .stage{width:100vw!important;height:100vh!important;height:100dvh!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important}
+body.fbFill .stage{width:min(100vw,calc(100dvh * var(--ar,1280/720)))!important;height:auto!important;max-height:100dvh!important;aspect-ratio:var(--ar,1280/720)!important;border-radius:0!important;box-shadow:none!important}
 body.fbFill .stage canvas{border-radius:0!important;width:100%;height:100%}
 #fbfs{position:fixed;right:58px;bottom:10px;z-index:99998;width:42px;height:42px;border-radius:50%;border:2px solid #b24dff;background:rgba(10,6,26,.8);color:#fff;font-size:20px;cursor:pointer;opacity:.75}
 #fbfs:hover{opacity:1}
@@ -2846,13 +2846,15 @@ x.restore()};
   netSmooth = function () {
     const t = onl && onl.tg;
     if (!t || state !== 'play') return;
-    const k = 0.45;
-    B.x += (t[0] - B.x) * k;
-    B.y += (t[1] - B.y) * k;
-    P[0].x += (t[2] - P[0].x) * k;
-    P[0].y += (t[3] - P[0].y) * k;
-    P[1].x += (t[4] - P[1].x) * k;
-    P[1].y += (t[5] - P[1].y) * k;
+    const k = 0.42;
+    const bvx = (B.vx || 0) * 0.5, bvy = (B.vy || 0) * 0.5;
+    B.x += bvx + (t[0] - (B.x + bvx)) * k;
+    B.y += bvy + (t[1] - (B.y + bvy)) * k;
+    t[0] += bvx; t[1] += bvy;
+    P[0].x += (t[2] - P[0].x) * 0.5;
+    P[0].y += (t[3] - P[0].y) * 0.5;
+    P[1].x += (t[4] - P[1].x) * 0.5;
+    P[1].y += (t[5] - P[1].y) * 0.5;
   };
 
   // ---- Override Lobby UI functions ----
