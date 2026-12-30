@@ -185,7 +185,7 @@ html{scroll-behavior:smooth}
 .ct{width:100%;border-collapse:collapse;font-size:13px}.ct th,.ct td{padding:4px 6px;text-align:center}.ct td:nth-child(2),.ct th:nth-child(2){text-align:left}.ct tr.me{background:rgba(255,211,107,.18);font-weight:800}.ct th{opacity:.7}
 @keyframes bob{50%{transform:scale(1.22)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script></head><body>
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><style id="perf-opt">body::before{animation:none!important}.stage::after{display:none!important}</style></head><body>
 <div class="stage">
 <canvas id="c" width="1280" height="720"></canvas>
 <div class="ov hide" id="menu"><div class="panel">
@@ -976,7 +976,7 @@ function draw0(){
  if(cut){const t=cut.t,e=u=>u*u*u*(u*(u*6-15)+10),z=t<=110?1+1.3*e(Math.min(1,t/45))+.25*e(Math.min(1,Math.max(0,(t-45)/65))):1+1.55*(1-e(Math.min(1,(t-110)/40))),w=t<=110?1:1-e(Math.min(1,(t-110)/40)),vw=W/(2*z),vh=WH/(2*z),cx=Math.max(vw,Math.min(W-vw,W/2+(cut.p.x-W/2)*w)),cy=Math.max(vh,Math.min(WH-vh,WH/2+(cut.p.y-WH/2)*w));x.translate(W/2,OY+WH/2);x.rotate(Math.sin(t*.025)*.02*(t<=110?1:w));x.scale(z,z);x.translate(-cx,-cy);if(cut.v===51)x.translate(0,Math.pow(Math.min(t,110)/110,2)*260*(t<=110?1:w))}else if(jg){const t=jg.t,u=Math.min(1,t/40),z=1+1.3*u*u*(3-2*u),vw=W/(2*z),vh=WH/(2*z),cx=Math.max(vw,Math.min(W-vw,jg.p.x)),cy=Math.max(vh,Math.min(WH-vh,jg.p.y-30));x.translate(W/2,OY+WH/2);x.scale(z,z);x.translate(-cx,-cy)}else if(nc){const t=nc.t,u=Math.min(1,t/90),z=1+1.4*u*u*(3-2*u)+.3*Math.min(1,t/800),vw=W/(2*z),vh=WH/(2*z),cx=Math.max(vw,Math.min(W-vw,nc.p.x)),cy=Math.max(vh,Math.min(WH-vh,nc.p.y));x.translate(W/2,OY+WH/2);x.rotate(Math.sin(t*.02)*.02+(t>760?Math.sin(t)*.01:0));x.scale(z,z);x.translate(-cx,-cy)}else if(tr&&tr.ph>=2){const z=1+.7*Math.min(1,tr.t/30+(tr.ph>2?1:0)),vw=W/(2*z),vh=WH/(2*z),cx=Math.max(vw,Math.min(W-vw,B.x)),cy=Math.max(vh,Math.min(WH-vh,B.y));x.translate(W/2,OY+WH/2);x.rotate(tr.ph===4?Math.sin(tick*.8)*.01:0);x.scale(z,z);x.translate(-cx,-cy)}else if(goalT>0){const u=goalT/120,z=1+(winner>=0?.9:.5)*Math.sin(Math.min(1,(1-u)*4)*1.57)*Math.min(1,u*3),vw=W/(2*z),vh=WH/(2*z),cx=Math.max(vw,Math.min(W-vw,B.x)),cy=Math.max(vh,Math.min(WH-vh,B.y));x.translate(W/2,OY+WH/2);x.scale(z,z);x.translate(-cx,-cy)}else{x.translate(0,OY)}
  for(const fx of[90,W-90]){const lg=x.createRadialGradient(fx,40,2,fx,40,260);lg.addColorStop(0,'rgba(255,245,200,.35)');lg.addColorStop(1,'rgba(255,245,200,0)');x.fillStyle=lg;x.fillRect(fx-260,0,520,320)}
  x.fillStyle='#0b0c33';x.fillRect(0,290,W,G-290);
- for(const c of crowd){x.fillStyle='hsl('+c.h+',55%,'+(goalT?60:34)+'%)';x.fillRect(c.x,c.y-(goalT?Math.abs(Math.sin(tick*.3+c.x))*5:0),4,5)}
+ for(let ci=0;ci<crowd.length;ci+=2){const c=crowd[ci];x.fillStyle='hsl('+c.h+',55%,'+(goalT?60:34)+'%)';x.fillRect(c.x,c.y-(goalT?Math.abs(Math.sin(tick*.3+c.x))*5:0),5,5)}
  for(let i=0;i<W/96+1;i++){x.fillStyle=i%2?M.gr[0]:M.gr[1];x.fillRect(i*96,G,96,WH-G)}x.fillStyle='rgba(255,255,255,.7)';x.fillRect(0,G,W,3);
  x.fillStyle='rgba(255,255,255,.3)';x.fillRect(W/2-1.5,G,3,12);
  net(0);net(W-GW);
@@ -1896,7 +1896,9 @@ const g=x.createLinearGradient(0,gy-90,0,gy);g.addColorStop(0,'rgba(255,255,255,
 x.restore()};
 })();
 </script>
-<script id="ws-multiplayer">
+<script>
+(()=>{try{const d=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,'shadowBlur');if(d&&d.set){Object.defineProperty(CanvasRenderingContext2D.prototype,'shadowBlur',{get:d.get,set(v){d.set.call(this,(typeof state!=='undefined'&&state==='play')?0:v)},configurable:true})}}catch(e){}})();
+</script><script id="ws-multiplayer">
 /* =========================================================================
  * Flickball Online — Real 1v1 WebSocket Multiplayer Engine
  * Replaces flaky P2P PeerJS with a reliable TCP/WSS relay server.
@@ -2684,18 +2686,6 @@ x.restore()};
         pads: (pads || []).map(pd => ({ x: Math.round(pd.x), t: pd.t | 0 })),
         portal: portal ? { x: Math.round(portal.x), y: Math.round(portal.y), t: portal.t | 0, i: portal.i | 0, dir: portal.dir | 0, col: portal.col } : null,
         orbs: (orbs || []).map(a => ({ x: Math.round(a.x), y: Math.round(a.y), k: a.k | 0, ph: Math.round((a.ph || 0) * 100) / 100 })),
-        pa: (parts || []).slice(-18).map(q => {
-          const r = {};
-          for (const k in q) {
-            const v = q[k];
-            r[k] = typeof v === 'number' ? Math.round(v * 10) / 10 : v;
-          }
-          return r;
-        }),
-        rg: (rings || []).slice(-6).map(rg => ({
-          x: Math.round(rg.x), y: Math.round(rg.y), r: Math.round(rg.r),
-          max: Math.round(rg.max || 240), col: rg.col, life: Math.round((rg.life || 0) * 100) / 100
-        })),
       },
     };
   };
@@ -2715,7 +2705,7 @@ x.restore()};
 
       onl.prev = onl.prev || {};
       onl.sent = (onl.sent || 0) + 1;
-      onl.full = (onl.sent % 60 === 1); // full keyframe every ~2s
+      onl.full = (onl.sent % 90 === 1); // full keyframe every ~3s
       const payload = {
         t: 's',
         q: ++onl.seq,
@@ -2740,8 +2730,8 @@ x.restore()};
     onl.lastT = performance.now();
     onl.rx = (onl.rx || 0) + 1;
 
-    // Save pre-update positions for smooth interpolation
     const pre = [B.x, B.y, P[0].x, P[0].y, P[1].x, P[1].y];
+    const prevBvx = B.vx || 0, prevBvy = B.vy || 0;
 
     (d.ev || []).forEach(e => {
       if (e[0] === 't') tone(e[1], e[2], e[3], e[4], e[5]);
@@ -2801,12 +2791,15 @@ x.restore()};
     pads = g.pads || [];
     portal = g.portal || null;
     orbs.length = 0; orbs.push(...(g.orbs || []));
-    parts.length = 0; parts.push(...(g.pa || []));
-    rings.length = 0; rings.push(...(g.rg || []));
     AB[0] = CH[P[0].ch];
     AB[1] = CH[P[1].ch];
 
-    // Local trail rebuild on guest (smooth + zero bandwidth)
+    // Local hit sparks on sharp ball impact (zero network cost)
+    if (Math.hypot((B.vx || 0) - prevBvx, (B.vy || 0) - prevBvy) > 10 && typeof burst === 'function') {
+      burst(B.x, B.y, 10, 40, 5, 0.08, '#ffe08a', 3);
+    }
+
+    // Local trail rebuild on guest
     if (Math.hypot(B.vx || 0, B.vy || 0) > 6 && !goalT) {
       trail.push({ x: B.x, y: B.y, r: B.r || 20 });
       if (trail.length > 14) trail.shift();
@@ -2814,7 +2807,6 @@ x.restore()};
       trail.shift();
     }
 
-    // Smooth target interpolation (snap on big jumps like goals / resets / portals)
     const tgt = [B.x, B.y, P[0].x, P[0].y, P[1].x, P[1].y];
     onl.tg = tgt;
     if (!goalT && !portal &&
@@ -2826,7 +2818,6 @@ x.restore()};
       P[1].x = pre[4]; P[1].y = pre[5];
     }
 
-    // Show proper #over screen for guest when match ends!
     if (g.state === 'over' && state !== 'over') {
       state = 'over';
       releaseAllGuestKeys();
@@ -2846,15 +2837,18 @@ x.restore()};
   netSmooth = function () {
     const t = onl && onl.tg;
     if (!t || state !== 'play') return;
-    const k = 0.42;
-    const bvx = (B.vx || 0) * 0.5, bvy = (B.vy || 0) * 0.5;
-    B.x += bvx + (t[0] - (B.x + bvx)) * k;
-    B.y += bvy + (t[1] - (B.y + bvy)) * k;
-    t[0] += bvx; t[1] += bvy;
-    P[0].x += (t[2] - P[0].x) * 0.5;
-    P[0].y += (t[3] - P[0].y) * 0.5;
-    P[1].x += (t[4] - P[1].x) * 0.5;
-    P[1].y += (t[5] - P[1].y) * 0.5;
+    // Instant local horizontal prediction for guest's own player (P[1]) + smooth reconciliation
+    const dir = (heldGuest.r ? 1 : 0) - (heldGuest.l ? 1 : 0);
+    if (dir) {
+      P[1].x = Math.max(P[1].r || 34, Math.min(W - (P[1].r || 34), P[1].x + dir * 4.5));
+      P[1].face = dir;
+    }
+    B.x += (t[0] - B.x) * 0.45;
+    B.y += (t[1] - B.y) * 0.45;
+    P[0].x += (t[2] - P[0].x) * 0.45;
+    P[0].y += (t[3] - P[0].y) * 0.45;
+    P[1].x += (t[4] - P[1].x) * 0.35;
+    P[1].y += (t[5] - P[1].y) * 0.45;
   };
 
   // ---- Override Lobby UI functions ----
