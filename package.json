@@ -1,0 +1,16 @@
+{
+  "name": "flickball-online",
+  "version": "1.0.0",
+  "description": "Real 1v1 online multiplayer WebSocket server for Flickball",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test_multiplayer.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
