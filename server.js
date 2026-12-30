@@ -34,8 +34,12 @@ const allClients = new Set();
 const sseClients = new Map();
 /** @type {Array<Client>} */
 const quickQueue = [];
+/** @type {Array<{id:number,from:string,text:string,ts:number,roomCode?:string}>} */
+const chatHistory = [];
+const MAX_CHAT_HISTORY = 50;
 
 let nextClientId = 1;
+let nextChatId = 1;
 
 function sendToClient(client, payload) {
   if (!client || client.closed) return false;
@@ -356,6 +360,45 @@ function handleClientMessage(client, rawText) {
 
     case 'stats': {
       broadcastStats();
+      break;
+    }
+
+    case 'chat_hist': {
+      sendToClient(client, { t: 'chat_hist', msgs: chatHistory });
+      break;
+    }
+
+    case 'chat': {
+      const now = Date.now();
+      if (client.lastChatAt && now - client.lastChatAt < 350) return;
+      client.lastChatAt = now;
+      if (typeof msg.name === 'string') client.name = cleanName(msg.name, client.name || 'Player');
+      const raw = typeof msg.text === 'string' ? msg.text.replace(/[\r\n\t<>]/g, ' ').trim().slice(0, 180) : '';
+      if (!raw) return;
+      const scope = msg.scope === 'room' && client.room ? 'room' : 'global';
+      const roomCode = typeof msg.roomCode === 'string' ? msg.roomCode.trim().toUpperCase().slice(0, 4) : '';
+      const entry = {
+        id: nextChatId++,
+        from: client.name || 'Player',
+        text: raw,
+        ts: now,
+        scope,
+        ...(roomCode.length === 4 ? { roomCode } : {}),
+      };
+      if (scope === 'room') {
+        const room = rooms.get(client.room);
+        if (!room) return;
+        const payload = JSON.stringify({ t: 'chat', ...entry });
+        sendToClient(room.host, payload);
+        if (room.guest) sendToClient(room.guest, payload);
+      } else {
+        chatHistory.push(entry);
+        if (chatHistory.length > MAX_CHAT_HISTORY) chatHistory.shift();
+        const payload = JSON.stringify({ t: 'chat', ...entry });
+        for (const c of allClients) {
+          if (isClientOpen(c)) sendToClient(c, payload);
+        }
+      }
       break;
     }
 

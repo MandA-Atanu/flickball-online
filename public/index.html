@@ -185,7 +185,7 @@ html{scroll-behavior:smooth}
 .ct{width:100%;border-collapse:collapse;font-size:13px}.ct th,.ct td{padding:4px 6px;text-align:center}.ct td:nth-child(2),.ct th:nth-child(2){text-align:left}.ct tr.me{background:rgba(255,211,107,.18);font-weight:800}.ct th{opacity:.7}
 @keyframes bob{50%{transform:scale(1.22)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><style id="perf-opt">body::before{animation:none!important}.stage::after{display:none!important}</style></head><body>
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><style id="perf-opt">body::before{animation:none!important}.stage::after{display:none!important}.ov,.ov:not(.hide),#title .panel,#bcard,#tctl button{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}</style></head><body>
 <div class="stage">
 <canvas id="c" width="1280" height="720"></canvas>
 <div class="ov hide" id="menu"><div class="panel">
@@ -961,7 +961,7 @@ case 'Storm Harbor':P2(90,k=>{const rx=R(k,1)*W,ry=(R(k,2)*H+t*16)%gy;x.strokeSt
 case 'The Casino':P2(30,k=>{if((t*2+k*17)%90<12){const sx=R(k,1)*W,sy=OY+R(k,2)*(G-OY);x.fillStyle='hsl('+(k*47%360)+',100%,70%)';x.fillRect(sx-5,sy-1,10,2);x.fillRect(sx-1,sy-5,2,10)}});break}x.restore()}
 function draw(){const cz=document.querySelector('.stage canvas');if(cz){if(replay){cz.style.transformOrigin=(B.x/W*100)+'% '+((B.y+OY)/H*100)+'%';cz.style.transform='scale(1.4)';cz.style.transition='transform .3s'}else if(rule===5&&pk&&pk.mv&&pk.s<10&&state==='play'){cz.style.transformOrigin=((pk.n%2===0)?'88%':'12%')+' 72%';cz.style.transform='scale(1.22)';cz.style.transition='transform .5s'}else if(cz.style.transform)cz.style.transform=''}{const gd=g3&&g3.r&&g3.r.domElement,cz2=document.querySelector('.stage canvas');if(gd&&cz2){gd.style.transformOrigin=cz2.style.transformOrigin;gd.style.transform=cz2.style.transform;gd.style.transition='transform .5s'}}draw0();g3Draw();if(hzd&&hzd.k==='w'){x.save();x.strokeStyle='rgba(155,231,255,.35)';x.lineWidth=2;for(let k=0;k<14;k++){const wy=(k*53+tick*2)%H,wx=((tick*18*hzd.d+k*97)%W+W)%W;x.beginPath();x.moveTo(wx,wy);x.lineTo(wx+hzd.d*40,wy);x.stroke()}x.restore()}if(hzd&&hzd.k==='m'&&hzd.t>0){const u=1-hzd.t/70;x.save();x.fillStyle='#ff7a2e';x.shadowColor='#ff7a2e';x.shadowBlur=24;x.beginPath();x.arc(hzd.x,u*(G+OY),14,0,7);x.fill();x.restore()}drawExtra();if(eg)drawEg()}
 function draw0(){
- const sg=x.createLinearGradient(0,0,0,G+OY);sg.addColorStop(0,M.sky[0]);sg.addColorStop(.55,M.sky[1]);sg.addColorStop(1,M.sky[2]);x.fillStyle=sg;x.fillRect(0,0,W,H);
+ if(!window._bgC||window._bgK!==mapI+':'+W){window._bgK=mapI+':'+W;const bc=window._bgC=document.createElement('canvas');bc.width=W;bc.height=H;const bx=bc.getContext('2d',{alpha:false});const sg=bx.createLinearGradient(0,0,0,G+OY);sg.addColorStop(0,M.sky[0]);sg.addColorStop(.55,M.sky[1]);sg.addColorStop(1,M.sky[2]);bx.fillStyle=sg;bx.fillRect(0,0,W,H);bx.save();bx.translate(0,OY);for(const fx of[90,W-90]){const lg=bx.createRadialGradient(fx,40,2,fx,40,260);lg.addColorStop(0,'rgba(255,245,200,.35)');lg.addColorStop(1,'rgba(255,245,200,0)');bx.fillStyle=lg;bx.fillRect(fx-260,0,520,320)}bx.fillStyle='#0b0c33';bx.fillRect(0,290,W,G-290);for(let i=0;i<W/96+1;i++){bx.fillStyle=i%2?M.gr[0]:M.gr[1];bx.fillRect(i*96,G,96,WH-G)}bx.fillStyle='rgba(255,255,255,.7)';bx.fillRect(0,G,W,3);bx.fillStyle='rgba(255,255,255,.3)';bx.fillRect(W/2-1.5,G,3,12);bx.restore()}x.drawImage(window._bgC,0,0);
  for(const s of stars){x.globalAlpha=.5+.5*Math.sin(tick*.03+s.p);x.fillStyle='#fff';x.fillRect(s.x,s.y,s.s,s.s)}x.globalAlpha=1;mapFx();
  x.save();x.translate(0,OY);if(M.dec===1){x.fillStyle='#0a0620';for(let k=0;k<W/60;k++){const hh=90+((k*73)%140);x.fillStyle='#0a0620';x.fillRect(k*60,320-hh,48,hh+10);x.fillStyle='#ff4fb0';for(let w=0;w<4;w++)if((k*7+w*3)%5<3)x.fillRect(k*60+8+(w%2)*20,320-hh+10+Math.floor(w/2)*24,10,10)}}
  if(M.dec===2){x.fillStyle='rgba(120,60,20,.6)';for(let k=0;k<4;k++){x.beginPath();x.moveTo(k*W/3-200,340);x.quadraticCurveTo(k*W/3,200+k*10,k*W/3+260,340);x.fill()}}
@@ -974,11 +974,9 @@ function draw0(){
  if(M.dom){x.fillStyle='#ff1744';x.globalAlpha=.85;x.beginPath();x.arc(W/2,170,95,0,7);x.fill();x.globalAlpha=1;x.strokeStyle='#14000a';x.lineWidth=14;for(const tg of[W*.18,W*.82]){x.beginPath();x.moveTo(tg-90,350);x.lineTo(tg-90,150);x.moveTo(tg+90,350);x.lineTo(tg+90,150);x.moveTo(tg-120,170);x.lineTo(tg+120,170);x.moveTo(tg-100,205);x.lineTo(tg+100,205);x.stroke()}x.lineWidth=3;x.strokeStyle='rgba(255,60,90,.35)';for(let k=0;k<14;k++){const c0=k*W/13;x.beginPath();x.moveTo(c0,0);for(let y=0;y<260;y+=26)x.lineTo(c0+Math.sin(y*.08+tick*.03+k)*8,y);x.stroke()}}x.restore();
  x.save();if(shake>.5)x.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
  if(cut){const t=cut.t,e=u=>u*u*u*(u*(u*6-15)+10),z=t<=110?1+1.3*e(Math.min(1,t/45))+.25*e(Math.min(1,Math.max(0,(t-45)/65))):1+1.55*(1-e(Math.min(1,(t-110)/40))),w=t<=110?1:1-e(Math.min(1,(t-110)/40)),vw=W/(2*z),vh=WH/(2*z),cx=Math.max(vw,Math.min(W-vw,W/2+(cut.p.x-W/2)*w)),cy=Math.max(vh,Math.min(WH-vh,WH/2+(cut.p.y-WH/2)*w));x.translate(W/2,OY+WH/2);x.rotate(Math.sin(t*.025)*.02*(t<=110?1:w));x.scale(z,z);x.translate(-cx,-cy);if(cut.v===51)x.translate(0,Math.pow(Math.min(t,110)/110,2)*260*(t<=110?1:w))}else if(jg){const t=jg.t,u=Math.min(1,t/40),z=1+1.3*u*u*(3-2*u),vw=W/(2*z),vh=WH/(2*z),cx=Math.max(vw,Math.min(W-vw,jg.p.x)),cy=Math.max(vh,Math.min(WH-vh,jg.p.y-30));x.translate(W/2,OY+WH/2);x.scale(z,z);x.translate(-cx,-cy)}else if(nc){const t=nc.t,u=Math.min(1,t/90),z=1+1.4*u*u*(3-2*u)+.3*Math.min(1,t/800),vw=W/(2*z),vh=WH/(2*z),cx=Math.max(vw,Math.min(W-vw,nc.p.x)),cy=Math.max(vh,Math.min(WH-vh,nc.p.y));x.translate(W/2,OY+WH/2);x.rotate(Math.sin(t*.02)*.02+(t>760?Math.sin(t)*.01:0));x.scale(z,z);x.translate(-cx,-cy)}else if(tr&&tr.ph>=2){const z=1+.7*Math.min(1,tr.t/30+(tr.ph>2?1:0)),vw=W/(2*z),vh=WH/(2*z),cx=Math.max(vw,Math.min(W-vw,B.x)),cy=Math.max(vh,Math.min(WH-vh,B.y));x.translate(W/2,OY+WH/2);x.rotate(tr.ph===4?Math.sin(tick*.8)*.01:0);x.scale(z,z);x.translate(-cx,-cy)}else if(goalT>0){const u=goalT/120,z=1+(winner>=0?.9:.5)*Math.sin(Math.min(1,(1-u)*4)*1.57)*Math.min(1,u*3),vw=W/(2*z),vh=WH/(2*z),cx=Math.max(vw,Math.min(W-vw,B.x)),cy=Math.max(vh,Math.min(WH-vh,B.y));x.translate(W/2,OY+WH/2);x.scale(z,z);x.translate(-cx,-cy)}else{x.translate(0,OY)}
- for(const fx of[90,W-90]){const lg=x.createRadialGradient(fx,40,2,fx,40,260);lg.addColorStop(0,'rgba(255,245,200,.35)');lg.addColorStop(1,'rgba(255,245,200,0)');x.fillStyle=lg;x.fillRect(fx-260,0,520,320)}
- x.fillStyle='#0b0c33';x.fillRect(0,290,W,G-290);
+ 
  for(let ci=0;ci<crowd.length;ci+=2){const c=crowd[ci];x.fillStyle='hsl('+c.h+',55%,'+(goalT?60:34)+'%)';x.fillRect(c.x,c.y-(goalT?Math.abs(Math.sin(tick*.3+c.x))*5:0),5,5)}
- for(let i=0;i<W/96+1;i++){x.fillStyle=i%2?M.gr[0]:M.gr[1];x.fillRect(i*96,G,96,WH-G)}x.fillStyle='rgba(255,255,255,.7)';x.fillRect(0,G,W,3);
- x.fillStyle='rgba(255,255,255,.3)';x.fillRect(W/2-1.5,G,3,12);
+ 
  net(0);net(W-GW);
  for(const pd of pads){x.save();x.fillStyle='#20bf6b';x.shadowColor='#20bf6b';x.shadowBlur=14;x.fillRect(pd.x-44,G-8,88,8);x.fillStyle='#b8f5d1';x.fillRect(pd.x-44,G-12,88,4);x.restore()}
  for(const w of walls){x.save();x.shadowColor=w.col;x.shadowBlur=18;x.fillStyle=w.col;x.globalAlpha=.55+.2*Math.sin(tick*.3);x.fillRect(w.x-5,G-BAR+BT,10,BAR-BT);x.restore()}
@@ -1141,7 +1139,7 @@ $('tTut').onclick=()=>{hideAll();tutI=0;showTut();$('tut').classList.remove('hid
 $('tutPrev').onclick=()=>{if(tutI>0){tutI--;showTut()}};
 $('tutNext').onclick=()=>{if(tutI<TUT.length-1){tutI++;showTut()}else{setMode(3);hideAll();openSel()}};
 /* ===== Phase 4: ball upgrades, comeback boost, friends chat ===== */
-const CHAT_URL='https://id-preview--dd138fd1-bcbd-4f26-bd51-54559b92dfe7.lovable.app';
+const CHAT_URL='';
 const UPC=[150,300,500,800,1200];
 prog.up=prog.up||{};
 const upLv=k=>Math.min(5,prog.up[k]|0);
@@ -1154,12 +1152,11 @@ let cbP=false;
 {const _sc=score;score=function(i){_sc.apply(this,arguments);cbP=!onl&&mode!==3&&winner<0};
 const _r0=reset0;reset0=function(){_r0.apply(this,arguments);if(!cbP)return;cbP=false;const d=P[0].score-P[1].score;if(Math.abs(d)<2)return;const ti=d<0?0:1,t=P[ti],lv=Math.min(3,Math.abs(d)-1);t.spdM=1+.05*lv;t.spdT=Math.max(t.spdT||0,180*lv);t.shield=Math.max(t.shield||0,45*lv);banner={t:90,txt:'COMEBACK BOOST',col:'#7cff4d',i:ti,sm:1}}}
 /* friends chat (Flicker Friends Chat on Lovable) */
-const chatOv=mkOv('chat',`<h1 style='font-size:clamp(24px,5vw,44px)'>Friends Chat</h1><iframe id='chF' style='width:min(92vw,720px);height:50vh;border:2px solid #3b3f9c;border-radius:12px;background:#fff' allow='clipboard-write'></iframe><p><small>If the chat does not load or sign-in fails here, use Open in new tab.</small></p><div class='row'><button class='chip' id='chOpen'>Open in new tab</button><button class='chip' id='chBack'>Back</button></div>`);
-$('chOpen').onclick=()=>window.open(CHAT_URL,'_blank','noopener');
+const chatOv=mkOv('chat',`<h1 style='font-size:clamp(24px,5vw,40px)'>Friends Chat</h1><div id='chStat' style='font-size:12px;opacity:.8;margin-bottom:6px'>Connecting...</div><div id='chLog' style='width:min(92vw,620px);height:42vh;overflow-y:auto;text-align:left;padding:10px 12px;border-radius:14px;background:rgba(10,12,44,.75);border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:6px;margin:0 auto 8px'></div><div class='row' style='width:min(92vw,620px);margin:4px auto'><input id='chIn' type='text' maxlength='180' placeholder='Say something to friends online...' style='flex:1;min-width:160px;padding:9px 12px;border-radius:12px;border:2px solid #3b3f9c;background:#10133f;color:#fff;font-weight:700'><button class='go' id='chSend' style='margin-top:0;padding:8px 18px;font-size:16px'>Send</button></div><div class='row' id='chQuick'><button class='chip' data-q='GG!'>GG!</button><button class='chip' data-q='1v1 me!'>1v1 me!</button><button class='chip' data-q='Drop a room code!'>Drop code</button><button class='chip' id='chShareRoom' style='display:none'>Share my room</button><button class='chip' id='chBack'>Back</button></div>`);
 $('chBack').onclick=()=>{chatOv.classList.add('hide');$('title').classList.remove('hide')};
 {const mk=(t,id,fn)=>{const b=document.createElement('button');b.className='chip big';b.id=id;b.textContent=t;b.onclick=fn;$('tStats').parentNode.appendChild(b)};
 mk('Upgrades','tUpg',()=>{hideAll();upDraw();upgOv.classList.remove('hide')});
-mk('Friends Chat','tChat',()=>{hideAll();chatOv.classList.remove('hide');const f=$('chF');if(!f.dataset.l){f.dataset.l=1;f.src=CHAT_URL}})}
+mk('Friends Chat','tChat',()=>{hideAll();chatOv.classList.remove('hide');if(window._openFriendsChat)window._openFriendsChat()})}
 /* ===== live online: guest smoothing (host sends state, guest glides to it) ===== */
 {const _na=netApply;netApply=function(d){if(!onl||!onl.guest||state==='menu')return _na(d);const q0=onl.lastQ||0,pre=[B.x,B.y,P[0].x,P[0].y,P[1].x,P[1].y];_na(d);if(!onl||(onl.lastQ||0)===q0||state!=='play'){if(onl)onl.tg=null;return}const t=[B.x,B.y,P[0].x,P[0].y,P[1].x,P[1].y];onl.tg=t;if(!goalT&&Math.hypot(t[0]-pre[0],t[1]-pre[1])<160&&Math.hypot(t[2]-pre[2],t[3]-pre[3])<160&&Math.hypot(t[4]-pre[4],t[5]-pre[5])<160){B.x=pre[0];B.y=pre[1];P[0].x=pre[2];P[0].y=pre[3];P[1].x=pre[4];P[1].y=pre[5]}}}
 function netSmooth(){const t=onl&&onl.tg;if(!t||state!=='play')return;const k=.5;B.x+=(t[0]-B.x)*k;B.y+=(t[1]-B.y)*k;P[0].x+=(t[2]-P[0].x)*k;P[0].y+=(t[3]-P[0].y)*k;P[1].x+=(t[4]-P[1].x)*k;P[1].y+=(t[5]-P[1].y)*k}
@@ -1291,11 +1288,11 @@ function p5Tick(){const ov=!$('over').classList.contains('hide');if(ov&&!p5Done)
 const _g=netGuestData;netGuestData=function(d){if(d.t==='rate'){onl.opr=d.r;lobDraw();return}if(d.t==='emo'){emo[1-ME()]={t:EMT[d.e|0]||'GG',u:performance.now()+2200};return}if(d.t==='fbt'){fbT=d.v;p5FbBanner();return}_g(d)};
 const _ls=lobShow;lobShow=function(){_ls();netSend({t:'rate',r:rk.r})};
 const _ld=lobDraw;lobDraw=function(){_ld();if(!onl)return;$('lobYou').innerHTML+='<br><small>'+RT[rkTier(rk.r)][0]+' '+rk.r+'</small>';if(onl.opr!=null)$('lobOpp').innerHTML+='<br><small>'+RT[rkTier(onl.opr)][0]+' '+onl.opr+'</small>'}}
-{const b=document.createElement('button');b.className='chip';b.textContent='Friends Chat';b.onclick=()=>window.open(CHAT_URL,'_blank','noopener');$('lobBack').before(b)}
+{const b=document.createElement('button');b.className='chip';b.textContent='Friends Chat';b.onclick=()=>{if(window._openFriendsChat)window._openFriendsChat(true)};$('lobBack').before(b)}
 /* hub */
 const hubOv=mkOv('hub',`<h1 style='font-size:clamp(24px,5vw,44px)'>Hub</h1><div id='hubB' class='row' style='gap:8px;width:min(92vw,520px);justify-content:center'></div><div class='row'><button class='chip' id='hubBack'>Back</button></div>`);
 const hubGo=(ov,fn)=>()=>{hubOv.classList.add('hide');if(fn)fn();ov.classList.remove('hide')};
-[['Quests',hubGo(q5Ov,q5Draw)],['Ranked',hubGo(rkOv,rkDraw)],['Ball Mastery',hubGo(msOv,msDraw)],['Footballs',hubGo(fbOv,fbDraw)],['Ball Upgrades',hubGo(upgOv,upDraw)],['Friends Chat',hubGo(chatOv,()=>{const f=$('chF');if(!f.dataset.l){f.dataset.l=1;f.src=CHAT_URL}})]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='chip big';b.textContent=t;b.onclick=fn;$('hubB').appendChild(b)});
+[['Quests',hubGo(q5Ov,q5Draw)],['Ranked',hubGo(rkOv,rkDraw)],['Ball Mastery',hubGo(msOv,msDraw)],['Footballs',hubGo(fbOv,fbDraw)],['Ball Upgrades',hubGo(upgOv,upDraw)],['Friends Chat',hubGo(chatOv,()=>{if(window._openFriendsChat)window._openFriendsChat()})]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='chip big';b.textContent=t;b.onclick=fn;$('hubB').appendChild(b)});
 $('hubBack').onclick=()=>{hubOv.classList.add('hide');$('title').classList.remove('hide')};
 [['qBack',q5Ov],['rkBack',rkOv],['msBack',msOv],['fbBack',fbOv],['upBack',upgOv],['chBack',chatOv]].forEach(([id,ov])=>{$(id).onclick=()=>{ov.classList.add('hide');hubOv.classList.remove('hide')}});
 ['tUpg','tFb','tChat'].forEach(id=>{const b=$(id);if(b)b.style.display='none'});
@@ -2282,6 +2279,15 @@ x.restore()};
           openRooms: d.openRooms || serverStats.openRooms || [],
         };
         renderStats();
+        if ($('chStat')) $('chStat').textContent = (d.online || 0) + ' player' + ((d.online || 0) === 1 ? '' : 's') + ' online';
+        return;
+
+      case 'chat_hist':
+        if (window._onChatHist) window._onChatHist(d.msgs || []);
+        return;
+
+      case 'chat':
+        if (window._onChatMsg) window._onChatMsg(d);
         return;
 
       case 'pong':
@@ -2837,19 +2843,122 @@ x.restore()};
   netSmooth = function () {
     const t = onl && onl.tg;
     if (!t || state !== 'play') return;
-    // Instant local horizontal prediction for guest's own player (P[1]) + smooth reconciliation
+    // Instant local horizontal prediction for guest's own player (P[1]) + ball velocity prediction
     const dir = (heldGuest.r ? 1 : 0) - (heldGuest.l ? 1 : 0);
     if (dir) {
       P[1].x = Math.max(P[1].r || 34, Math.min(W - (P[1].r || 34), P[1].x + dir * 4.5));
       P[1].face = dir;
     }
-    B.x += (t[0] - B.x) * 0.45;
-    B.y += (t[1] - B.y) * 0.45;
+    const bvx = (B.vx || 0) * 0.45, bvy = (B.vy || 0) * 0.45;
+    B.x = Math.max(0, Math.min(W, B.x + bvx + (t[0] - (B.x + bvx)) * 0.42));
+    B.y = Math.max(-180, Math.min(G - (B.r || 20), B.y + bvy + (t[1] - (B.y + bvy)) * 0.42));
     P[0].x += (t[2] - P[0].x) * 0.45;
     P[0].y += (t[3] - P[0].y) * 0.45;
     P[1].x += (t[4] - P[1].x) * 0.35;
     P[1].y += (t[5] - P[1].y) * 0.45;
   };
+
+  // ---- Built-in Friends Chat (replaces Lovable external iframe) ----
+  (() => {
+    let chatFromLobby = false;
+    const renderMsg = (m) => {
+      const log = $('chLog');
+      if (!log) return;
+      const row = document.createElement('div');
+      const isMe = m.from === myNick;
+      row.style.cssText = 'padding:6px 10px;border-radius:10px;background:' + (isMe ? 'rgba(61,226,255,.14)' : 'rgba(255,255,255,.06)') + ';font-size:13px;line-height:1.35;word-break:break-word';
+      const tm = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+      let htmlMsg = '<b style="color:' + (isMe ? '#3de2ff' : '#ffd36b') + '">' + esc(m.from || 'Player') + '</b>' +
+        ' <small style="opacity:.55">' + esc(tm) + '</small><br>' + esc(m.text || '');
+      row.innerHTML = htmlMsg;
+      if (m.roomCode && m.roomCode.length === 4) {
+        const jb = document.createElement('button');
+        jb.className = 'chip';
+        jb.style.cssText = 'margin-left:8px;padding:2px 10px;font-size:11px';
+        jb.textContent = 'Join ' + m.roomCode;
+        jb.onclick = () => {
+          $('chat').classList.add('hide');
+          $('onl').classList.remove('hide');
+          $('netCode').value = m.roomCode;
+          joinRoomCode(m.roomCode);
+        };
+        row.appendChild(jb);
+      }
+      log.appendChild(row);
+      while (log.children.length > 60) log.removeChild(log.firstChild);
+      log.scrollTop = log.scrollHeight;
+    };
+
+    window._onChatHist = (msgs) => {
+      const log = $('chLog');
+      if (!log) return;
+      log.innerHTML = '';
+      if (!msgs.length) {
+        log.innerHTML = '<div style="opacity:.6;font-size:13px;text-align:center;margin:auto">No messages yet. Say hi to your friends!</div>';
+        return;
+      }
+      msgs.forEach(renderMsg);
+    };
+
+    window._onChatMsg = (m) => {
+      const log = $('chLog');
+      if (log && log.children.length === 1 && !log.firstChild.querySelector('b')) log.innerHTML = '';
+      renderMsg(m);
+      if (m.scope === 'room' && $('chat') && $('chat').classList.contains('hide')) {
+        toast(m.from + ': ' + m.text);
+      }
+    };
+
+    window._openFriendsChat = (fromLob) => {
+      chatFromLobby = !!fromLob;
+      if (chatFromLobby && $('lob')) $('lob').classList.add('hide');
+      if ($('chat')) $('chat').classList.remove('hide');
+      if ($('chShareRoom')) $('chShareRoom').style.display = (onl && onl.host && onl.code) ? '' : 'none';
+      ensureWs(() => {
+        if ($('chStat')) $('chStat').textContent = (serverStats.online || 1) + ' online';
+        wsSend({ t: 'chat_hist' });
+      });
+      if ($('chIn')) setTimeout(() => $('chIn').focus(), 50);
+    };
+
+    const sendChat = (txt, roomCode) => {
+      const text = String(txt != null ? txt : ($('chIn') ? $('chIn').value : '')).trim();
+      if (!text) return;
+      ensureWs(() => {
+        wsSend({ t: 'chat', name: myNick, text, scope: 'global', ...(roomCode ? { roomCode } : {}) });
+        if (txt == null && $('chIn')) $('chIn').value = '';
+      });
+    };
+
+    if ($('chSend')) $('chSend').onclick = () => sendChat();
+    if ($('chIn')) $('chIn').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendChat(); });
+    if ($('chQuick')) {
+      $('chQuick').querySelectorAll('button[data-q]').forEach(b => {
+        b.onclick = () => sendChat(b.dataset.q);
+      });
+    }
+    if ($('chShareRoom')) {
+      $('chShareRoom').onclick = () => {
+        if (onl && onl.host && onl.code) sendChat('Join my 1v1 room: ' + onl.code, onl.code);
+      };
+    }
+    if ($('chBack')) {
+      $('chBack').onclick = () => {
+        $('chat').classList.add('hide');
+        if (chatFromLobby && onl) { $('lob').classList.remove('hide'); }
+        else if ($('hub') && !$('hub').classList.contains('hide')) {}
+        else { $('title').classList.remove('hide'); }
+      };
+    }
+    // Add direct Friends Chat button on Play Online screen too
+    if ($('netBack')) {
+      const ob = document.createElement('button');
+      ob.className = 'chip';
+      ob.textContent = '💬 Friends Chat';
+      ob.onclick = () => { $('onl').classList.add('hide'); window._openFriendsChat(false); };
+      $('netBack').before(ob);
+    }
+  })();
 
   // ---- Override Lobby UI functions ----
   lobGrid = function () {

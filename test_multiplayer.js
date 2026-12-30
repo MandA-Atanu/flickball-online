@@ -198,6 +198,18 @@ async function run() {
     assert.strictEqual(tq.opp.name, 'Alice');
     console.log(`✓ Quick Match auto-paired Alice & Bob in room ${hq.code}`);
 
+    assert(!page.body.includes('lovable.app'), 'index.html should not contain lovable.app link');
+
+    // 14. Built-in Friends Chat + history
+    host.sendJson({ t: 'chat', name: 'Alice', text: 'yo 1v1 me!', scope: 'global', roomCode: hq.code });
+    const cMsg = await third.waitFor((m) => m.t === 'chat' && m.text === 'yo 1v1 me!', 'global chat');
+    assert.strictEqual(cMsg.from, 'Alice');
+    assert.strictEqual(cMsg.roomCode, hq.code);
+    third.sendJson({ t: 'chat_hist' });
+    const cHist = await third.waitFor((m) => m.t === 'chat_hist', 'chat history');
+    assert(cHist.msgs.some((m) => m.text === 'yo 1v1 me!'));
+    console.log('✓ Built-in Friends Chat & history OK');
+
     // 13. Host disconnect notifies guest
     host.close();
     const hostLeft = await third.waitFor((m) => m.t === 'peer_left', 'host left');
@@ -205,7 +217,7 @@ async function run() {
     third.close();
     console.log('✓ Host disconnect notifies guest cleanly');
 
-    console.log('\n🎉 ALL 13 MULTIPLAYER TESTS PASSED!');
+    console.log('\n🎉 ALL 14 MULTIPLAYER & CHAT TESTS PASSED!');
   } finally {
     srv.kill('SIGTERM');
   }
